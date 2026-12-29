@@ -1,5 +1,7 @@
 # Patch The Blockheads APK for modern Android devices
 
+<a href="https://madebyhuman.iamjarl.com"><img src="https://madebyhuman.iamjarl.com/badges/co-created-black.svg" alt="Co-created with AI" width="180"></a>
+
 These patches were designed mostly with the help of LLMs for v1.7.5 and were tested on the following devices:
 
 * Motorola Moto G5S Plus running Android 8.1 (32-bit, stock)
