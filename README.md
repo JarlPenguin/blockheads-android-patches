@@ -521,3 +521,17 @@ Includes a native library (`libworldselectionfix.so`) that swizzles Apportable's
 * Suppresses `-[MainMenuUI selectMostRecentlyPlayedWorld]` outright. Despite the name it selects nothing: it writes `currentWorldIndex = -2`, `currentMainMenuSelection = 1`, `scrollTargetIndex = -3`, `activePreviewTextureIndex = -1`, and a `currentScroll` derived only from whether `gameSaves` is empty - byte for byte the same values `-[MainMenuUI initWithDelegate:windowInfo:cache:cloudInterface:]` already writes at construction. It is a reset-to-initial-state routine whose name reflects only that the default scroll position happens to land on the most recent world given the list ordering. Cold start therefore loses nothing, and `-[GameView didBecomeActive]` is its only sender in the binary.
 * Guards nothing on `currentWorldIndex`, deliberately. The ivar is not stored state: `-[MainMenuUI render:projectionMatrix:]` recomputes it from `currentScroll` every frame, clamps it to `[-2, count-1]`, and drives `currentMainMenuSelection` from it, where `-1` and `-2` are the virtual Join and Create World slots below index 0. `-2` is thus both "freshly constructed" and "Create World is selected", so an index-based guard cannot tell a cold start from a resume on that screen - an earlier revision of this patch broke exactly there. The durable state is `currentScroll`; protecting it lets the next frame re-derive the same index and selection.
 </details>
+
+---
+
+## License
+
+The original patches, scripts, native library source code and documentation in this repository are licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). As mentioned above, much of this work was LLM-assisted. To the extent copyright applies to that work, it's available under the same license.
+
+For each `<module>/libs/armeabi-v7a/lib<name>.so`, the Corresponding Source is in `<module>/jni/`: `<name>.c`, `Android.mk` and `Application.mk`. See [CONTRIBUTING.md](CONTRIBUTING.md#rebuilding-the-native-libraries) for the NDK version and build instructions.
+
+If you'd like to contribute, see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Contributor License Agreement](CLA.md). The CLA allows authorized prebuilt APKs without asking you to transfer your copyright or grant commercial relicensing rights.
+
+### Third-Party Rights
+
+This is an independent community project, unaffiliated with Majic Jungle, Noodlecake Studios or Apportable. `GPL-3.0-only` covers only this repository's original material. It grants no rights to *The Blockheads* APK, game assets, Noodlecake components or Apportable runtime libraries.
